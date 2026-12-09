@@ -28,8 +28,11 @@
     transform: translate3d(var(--px, 0), var(--py, 0), 0); transition: transform .6s ease-out; }
   .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(420px circle at var(--mx) var(--my), rgba(141, 151, 200, .14), transparent 70%); }
-  .grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .grain, .grain-hot { position: fixed; inset: -64px; z-index: 50; pointer-events: none; background-repeat: repeat; will-change: transform; }
+  .grain { opacity: .55; }
+  .grain-hot { opacity: .9;
+    -webkit-mask-image: radial-gradient(320px circle at var(--hx, -999px) var(--hy, -999px), #000, transparent 75%);
+            mask-image: radial-gradient(320px circle at var(--hx, -999px) var(--hy, -999px), #000, transparent 75%); }
   .card-light { position: relative; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
   .card-light::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
     background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 50%), rgba(141, 151, 200, .16), transparent 70%); }
@@ -91,7 +94,7 @@
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="grain-hot" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
@@ -247,6 +250,36 @@
 <script>
 (function () {
   var root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Film grain: random specks drawn once into a tile, then used as a repeating background
+  function tile(size, light, dark) {
+    var c = document.createElement('canvas'); c.width = c.height = size;
+    var g = c.getContext('2d'), d = g.createImageData(size, size), px = d.data;
+    for (var i = 0; i < px.length; i += 4) {
+      var r = Math.random();
+      if (r < light) { px[i] = px[i+1] = px[i+2] = 225; px[i+3] = 20 + Math.random() * 45; }
+      else if (r > 1 - dark) { px[i] = px[i+1] = px[i+2] = 0; px[i+3] = 40 + Math.random() * 60; }
+    }
+    g.putImageData(d, 0, 0); return 'url(' + c.toDataURL() + ')';
+  }
+  var grain = document.querySelector('.grain'), hot = document.querySelector('.grain-hot');
+  grain.style.backgroundImage = tile(180, .30, .25);
+  hot.style.backgroundImage = tile(140, .45, .30);
+  // The grain drifts a little behind the cursor, easing towards it
+  var tx = 0, ty = 0, gx = 0, gy = 0, hx = -999, hy = -999, sx = -999, sy = -999;
+  addEventListener('pointermove', function (e) {
+    tx = (e.clientX / innerWidth - .5); ty = (e.clientY / innerHeight - .5);
+    hx = e.clientX + 64; hy = e.clientY + 64;
+    if (sx < -900) { sx = hx; sy = hy; }
+  });
+  addEventListener('pointerleave', function () { hx = hy = -999; sx = sy = -999; });
+  if (!reduce) (function frame() {
+    gx += (tx - gx) * .06; gy += (ty - gy) * .06;
+    if (hx > -900) { sx += (hx - sx) * .12; sy += (hy - sy) * .12; } else { sx = sy = -999; }
+    grain.style.transform = 'translate3d(' + (gx * -28) + 'px,' + (gy * -28) + 'px,0)';
+    hot.style.transform = 'translate3d(' + (gx * 46) + 'px,' + (gy * 46) + 'px,0)';
+    hot.style.setProperty('--hx', (sx - gx * 46) + 'px'); hot.style.setProperty('--hy', (sy - gy * 46) + 'px');
+    requestAnimationFrame(frame);
+  })();
   document.querySelectorAll('.stat, .reel, .edit, .skill, .brand figure').forEach(function (el) {
     el.classList.add('card-light');
     el.addEventListener('pointermove', function (e) {
