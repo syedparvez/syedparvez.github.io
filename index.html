@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syed Parvez Ahmed · Portfolio</title>
-<meta name="description" content="Social media and content creator. Short-form video, scripting, editing and brand identity.">
+<meta name="description" content="Video editor working in DaVinci Resolve. Colour grading, clean-up, AI-assisted fixes and short-form video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +43,13 @@
   .reel p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
   .reel .embed { margin-top: auto; }
   .reel .embed blockquote { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+  .edits { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+  .edit { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .edit video { width: 100%; display: block; background: #000; }
+  .edit .txt { padding: 14px 16px 16px; }
+  .edit h3 { font-size: 17px; margin: 0 0 4px; }
+  .edit .meta { color: var(--accent); font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+  .edit p { color: var(--muted); font-size: 14px; margin: 0; }
   .brand { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   .brand figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .brand img { width: 100%; display: block; }
@@ -63,12 +70,12 @@
 
 <header>
   <div class="wrap">
-    <p class="eyebrow">Social media &amp; content</p>
+    <p class="eyebrow">Video editing &amp; content</p>
     <h1>Syed Parvez Ahmed</h1>
-    <p class="lead">I write, present, film and edit short-form video. As co-founder and head of content at Taraiq, an Indian fragrance brand, I run the brand's Instagram from idea to published Reel, and I built its brand identity from scratch.</p>
+    <p class="lead">I edit, grade and finish short-form video in DaVinci Resolve, and use AI tools to build fixes Resolve can't handle on its own. I also write and present. The work here is for Taraiq, an Indian fragrance brand I co-founded and now run as a side project.</p>
     <div class="links">
       <a class="btn primary" href="mailto:maisydparvez@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/syed-parvez-ahmed-78a568259/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/syedparvezahmed/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://www.instagram.com/taraiqperfumes/" target="_blank" rel="noopener">Instagram: @taraiqperfumes</a>
     </div>
     <div class="stats">
@@ -79,6 +86,43 @@
     </div>
   </div>
 </header>
+
+<section id="editing">
+  <div class="wrap">
+    <h2>Editing and finishing</h2>
+    <p class="sub">Before and after, from real Taraiq edits. Each clip loops without sound.</p>
+    <div class="edits">
+
+      <article class="edit">
+        <video src="media/raw-vs-finished.mp4" poster="media/raw-vs-finished-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="txt">
+          <h3>Raw footage to finished shot</h3>
+          <p class="meta">Colour · Haze · Object removal · DaVinci Resolve</p>
+          <p>Graded to match a reference reel with a custom LUT and node tree. Added a soft haze that is denser around the lamp and keeps the face clean. Removed the switchboard on the wall in Fusion with a live clone patch, keyed around the hands.</p>
+        </div>
+      </article>
+
+      <article class="edit">
+        <video src="media/teeth-fix.mp4" poster="media/teeth-fix-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="txt">
+          <h3>Face-tracked teeth correction</h3>
+          <p class="meta">Python · MediaPipe · Built with Claude</p>
+          <p>Resolve's qualifier couldn't isolate the teeth evenly, so I built a tool that tracks the face, masks the teeth and corrects them on every frame of the final export.</p>
+        </div>
+      </article>
+
+      <article class="edit">
+        <video src="media/whip-swap.mp4" poster="media/whip-swap-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="txt">
+          <h3>Locked-subject whip transition</h3>
+          <p class="meta">Gemini · Canva · Code-built animation</p>
+          <p>The gift stays in the same place while the scenes change behind it inside fast whip pans. Gemini cleared the product from each photo, Canva's background remover cut it out, and the motion was built in code.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 
 <section id="reels">
   <div class="wrap">
@@ -151,7 +195,8 @@
     <div class="skills">
       <div class="skill"><h3>Scriptwriting</h3><p>Hooks and story-led scripts in English and Hindi, researched and fact-checked.</p></div>
       <div class="skill"><h3>Presenting</h3><p>On-camera delivery for talking-head and story Reels.</p></div>
-      <div class="skill"><h3>Video editing</h3><p>DaVinci Resolve: pacing, B-roll, captions, colour grading and audio clean-up.</p></div>
+      <div class="skill"><h3>Video editing</h3><p>DaVinci Resolve: editing, colour grading with custom LUTs, Fusion clean-up, audio mixing and delivery.</p></div>
+      <div class="skill"><h3>AI-assisted tools</h3><p>Claude, ChatGPT, Gemini, Google Antigravity and Google Flow, used to learn, troubleshoot and build Python fixes.</p></div>
       <div class="skill"><h3>Brand identity</h3><p>Voice, logo system, colour, typography and photography direction.</p></div>
       <div class="skill"><h3>Performance review</h3><p>Weekly reviews in Instagram Insights, benchmarking shares, saves and new followers to choose what to make next.</p></div>
       <div class="skill"><h3>Community &amp; sales</h3><p>Instagram DMs, WhatsApp and in-person selling at events.</p></div>
@@ -163,8 +208,7 @@
   <div class="wrap">
     <h2>Experience</h2>
     <ul class="timeline">
-      <li><span><b>Co-founder &amp; Head of Content</b>, Taraiq</span><span class="when">2025 – Present</span></li>
-      <li><span><b>Customer Service Specialist</b>, Konnectprop</span><span class="when">2023 – 2024</span></li>
+      <li><span><b>Video Editor &amp; Content Lead</b>, Taraiq (co-founder, side project)</span><span class="when">2025 – Present</span></li>
       <li><span><b>Customer Support Manager</b>, Building Studies</span><span class="when">2022 – 2023</span></li>
       <li><span><b>Senior Process Associate</b>, Expedia account (IGT Solutions, Aegis)</span><span class="when">2018 – 2022</span></li>
     </ul>
@@ -172,7 +216,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Syed Parvez Ahmed · Hyderabad, India · Open to remote work · <a href="mailto:maisydparvez@gmail.com">maisydparvez@gmail.com</a></div>
+  <div class="wrap">Syed Parvez Ahmed · Hyderabad, India · Open to remote and hybrid roles · <a href="mailto:maisydparvez@gmail.com">maisydparvez@gmail.com</a></div>
 </footer>
 
 <script async src="https://www.instagram.com/embed.js"></script>
