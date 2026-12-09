@@ -29,8 +29,8 @@
   .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(105px circle at var(--mx) var(--my), rgba(141, 151, 200, .14), transparent 70%); }
   .grain, .grain-hot { position: fixed; inset: -64px; z-index: -1; pointer-events: none; background-repeat: repeat; will-change: transform; }
-  .grain { opacity: .5; }
-  .grain-hot { opacity: .9;
+  .grain { opacity: .3; }
+  .grain-hot { opacity: .5;
     -webkit-mask-image: radial-gradient(80px circle at var(--hx, -999px) var(--hy, -999px), #000, transparent 75%);
             mask-image: radial-gradient(80px circle at var(--hx, -999px) var(--hy, -999px), #000, transparent 75%); }
   .card-light { position: relative; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
@@ -256,7 +256,7 @@
     var g = c.getContext('2d'), d = g.createImageData(size, size), px = d.data;
     for (var i = 0; i < px.length; i += 4) {
       var r = Math.random();
-      if (r < light) { px[i] = px[i+1] = px[i+2] = 225; px[i+3] = 20 + Math.random() * 45; }
+      if (r < light) { px[i] = px[i+1] = px[i+2] = 225; px[i+3] = 14 + Math.random() * 36; }
       else if (r > 1 - dark) { px[i] = px[i+1] = px[i+2] = 0; px[i+3] = 40 + Math.random() * 60; }
     }
     g.putImageData(d, 0, 0); return 'url(' + c.toDataURL() + ')';
@@ -283,9 +283,13 @@
     root.style.setProperty('--w', (Math.sin(sNow * Math.PI * 4) * 12).toFixed(2));
     gx += (tx - gx) * .06; gy += (ty - gy) * .06;
     if (hx > -900) { sx += (hx - sx) * .12; sy += (hy - sy) * .12; } else { sx = sy = -999; }
-    grain.style.transform = 'translate3d(' + (gx * -28) + 'px,' + (gy * -28) + 'px,0)';
-    hot.style.transform = 'translate3d(' + (gx * 46) + 'px,' + (gy * 46) + 'px,0)';
-    hot.style.setProperty('--hx', (sx - gx * 46) + 'px'); hot.style.setProperty('--hy', (sy - gy * 46) + 'px');
+    // Grain drifts on its own like dust in space; the two layers move at different speeds for depth
+    var t = performance.now() / 1000;
+    var ax = t * 7 + Math.sin(t * .23) * 18 + gx * -28, ay = t * -4 + Math.cos(t * .19) * 14 + gy * -28;
+    var bx = t * -11 + Math.sin(t * .31) * 22 + gx * 46, by = t * 6 + Math.cos(t * .27) * 16 + gy * 46;
+    grain.style.backgroundPosition = ax.toFixed(1) + 'px ' + ay.toFixed(1) + 'px';
+    hot.style.backgroundPosition = bx.toFixed(1) + 'px ' + by.toFixed(1) + 'px';
+    hot.style.setProperty('--hx', sx + 'px'); hot.style.setProperty('--hy', sy + 'px');
     requestAnimationFrame(frame);
   })();
   document.querySelectorAll('.stat, .reel, .edit, .skill, .brand figure').forEach(function (el) {
