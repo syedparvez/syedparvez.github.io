@@ -125,8 +125,8 @@
         <video src="media/raw-vs-finished.mp4" poster="media/raw-vs-finished-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
         <div class="txt">
           <h3>Raw footage to finished shot</h3>
-          <p class="meta">Colour · Haze · Object removal · DaVinci Resolve</p>
-          <p>Graded to match a reference reel with a custom LUT and node tree. Added a soft haze that is denser around the lamp and keeps the face clean. Removed the switchboard on the wall in Fusion with a live clone patch, keyed around the hands.</p>
+          <p class="meta">Colour · Object removal · DaVinci Resolve</p>
+          <p>Graded to match a reference reel with a custom LUT and node tree, keeping skin natural while the room sits darker. Removed the switchboard on the wall in Fusion with a live clone patch, keyed around the hands.</p>
         </div>
       </article>
 
@@ -148,6 +148,31 @@
         </div>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>Tools I've built</h2>
+    <p class="sub">Built with Claude for my own editing work. In development; a fuller write-up will follow with the final version.</p>
+    <div class="edits">
+      <article class="edit" style="grid-column: 1 / -1;">
+        <img src="media/review-tool-main.jpg" alt="Review tool showing a vertical video preview, a frame-by-frame filmstrip, an SFX lane and a sound library" loading="lazy" style="width:100%;display:block;">
+        <div class="txt">
+          <h3>Talk-to-review: editing notes by voice</h3>
+          <p class="meta">Python · Browser app · Local speech-to-text · Claude</p>
+          <p>I review a cut by talking over it. Each spoken note is transcribed and saved at the exact second, and Shift+click pins it to a spot in the frame. A frame-accurate filmstrip, frame and second stepping, and slow playback make it quick to land on the right moment. A separate lane lets me lay sound effects against the picture and set their levels. When I finish a round, Claude applies the notes with my editing tools and re-renders only the changed section.</p>
+        </div>
+      </article>
+      <article class="edit" style="grid-column: 1 / -1;">
+        <img src="media/review-tool-effects.jpg" alt="Effects and skills sidebar listing transitions with descriptions, status and Apply or Reference buttons" loading="lazy" style="width:100%;display:block;">
+        <div class="txt">
+          <h3>Effects and skills library</h3>
+          <p class="meta">63 effects · transitions, captions, camera moves, grades, sound</p>
+          <p>Every effect, transition and grade I've built is listed with a plain description, its status and a preview. I can drop one onto a moment in the video to apply it there, or mark it as a reference for a new idea.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
